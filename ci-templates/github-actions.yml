@@ -1,0 +1,66 @@
+# Gitrevio Code Analysis — GitHub Actions
+#
+# Add this to your repo as .github/workflows/gitrevio.yml
+#
+# Required secrets:
+#   GITREVIO_TOKEN    — your Gitrevio API token
+#   GITREVIO_CUSTOMER — your customer slug
+#
+# Customize GITREVIO_ANALYZERS to control which analyzers run.
+# Auto-detection runs whatever is installed.
+
+name: Gitrevio Analysis
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+
+env:
+  # Available: lizard, ruff, eslint, go_vet (or leave empty for auto-detect)
+  GITREVIO_ANALYZERS: ""
+
+jobs:
+  analyze:
+    name: Code Analysis
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # Base install. Add extras for your stack:
+      #   pip install 'gitrevio[ci-lizard]'      — complexity analysis
+      #   pip install 'gitrevio[ci-lizard,ci-ruff]'  — complexity + Python linting
+      #   npm install -g eslint                   — JS/TS linting
+      - name: Install
+        run: pip install 'gitrevio[ci-lizard]'
+
+      - name: Analyze
+        env:
+          GITREVIO_API_URL: ${{ secrets.GITREVIO_API_URL }}
+          GITREVIO_TOKEN: ${{ secrets.GITREVIO_TOKEN }}
+          GITREVIO_CUSTOMER: ${{ secrets.GITREVIO_CUSTOMER }}
+        run: gitrevio-analyze --commit ${{ github.sha }}
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitrevio-report
+          path: |
+            gitrevio-junit.xml
+            gitrevio-results.json
+
+      - name: Publish test report
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Gitrevio
+          path: gitrevio-junit.xml
+          reporter: java-junit

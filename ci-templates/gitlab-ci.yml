@@ -1,0 +1,35 @@
+# Gitrevio Code Analysis — GitLab CI
+#
+# Include in your .gitlab-ci.yml:
+#
+#   include:
+#     - remote: 'https://raw.githubusercontent.com/Flexiana/gitrevio-playground/simplify_gitrevio3/gitrevio3/localgit/ci-templates/gitlab-ci.yml'
+#
+# Required CI/CD variables (Settings > CI/CD > Variables):
+#   GITREVIO_TOKEN    — your Gitrevio API token
+#   GITREVIO_CUSTOMER — your customer slug
+#
+# Customize the pip install line to control which analyzers run:
+#   'gitrevio[ci-lizard]'       — complexity only
+#   'gitrevio[ci-lizard,ci-ruff]'  — complexity + Python linting
+
+gitrevio-analysis:
+  stage: test
+  image: python:3.11-slim
+  before_script:
+    # Add extras for your stack: [ci-lizard], [ci-ruff], [ci-lizard,ci-ruff]
+    - pip install --quiet 'gitrevio[ci-lizard]'
+    # Uncomment for JS/TS linting:
+    # - apt-get update && apt-get install -y nodejs npm && npm install -g eslint
+  script:
+    - gitrevio-analyze --commit "$CI_COMMIT_SHA"
+  artifacts:
+    when: always
+    paths:
+      - gitrevio-results.json
+    reports:
+      junit: gitrevio-junit.xml
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    - if: $CI_COMMIT_BRANCH == "develop"

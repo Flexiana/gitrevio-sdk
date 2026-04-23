@@ -1,0 +1,47 @@
+Gitrevio Source Available License 1.0
+
+Copyright (c) 2026 Flexiana LLC. All rights reserved.
+
+## Grant
+
+Subject to the conditions below, Flexiana LLC ("Licensor") grants you a
+non-exclusive, non-transferable, non-sublicensable license to:
+
+  1. Use the software solely to interact with the Gitrevio platform
+     operated by or on behalf of Flexiana LLC.
+  2. View and inspect the source code for transparency, security review,
+     and debugging purposes.
+
+## Restrictions
+
+You may NOT:
+
+  - Modify, adapt, or create derivative works of the software, except as
+    necessary to configure it for use with the Gitrevio platform.
+  - Use the software, in whole or in part, to build, operate, or offer
+    any product or service that competes with the Gitrevio platform.
+  - Redistribute, sublicense, sell, or otherwise make the software
+    available to third parties, except as bundled within your own CI/CD
+    pipelines for your internal use with the Gitrevio platform.
+  - Remove or alter any copyright, trademark, or license notices.
+
+## Ownership
+
+The software is and remains the exclusive property of Flexiana LLC.
+Nothing in this license transfers any intellectual property rights to you.
+
+## No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND. FLEXIANA
+LLC SHALL NOT BE LIABLE FOR ANY DAMAGES ARISING FROM YOUR USE OF THE
+SOFTWARE.
+
+## Termination
+
+This license terminates automatically if you breach any of its terms.
+Upon termination, you must cease all use of the software and destroy
+all copies in your possession.
+
+## Governing Law
+
+This license is governed by the laws of the State of Delaware, USA.
